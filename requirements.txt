@@ -1,0 +1,4 @@
+pynacl 
+base58
+eth-account
+bitcoinlib
