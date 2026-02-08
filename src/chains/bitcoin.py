@@ -1,9 +1,16 @@
-from bitcoinlib.wallets import Wallet as BitcoinLibWallet 
-from src.types.wallet import Wallet 
+from bitcoinlib.wallets import Wallet, WalletError, wallet_exists 
+from src.types.wallet import Wallet
 
-def generate_bitcoin_wallet() -> Wallet:
-    w = BitcoinLibWallet.create('TemporaryWallet', network='bitcoin')
-    address = w.get_key().address
-    private_key = w.get_key().wif
-    w.delete()
-    return Wallet(chain="bitcoin", address=address, private_key=private_key)
+def generate_bitcoin_wallet():
+    wallet_name = 'TemporaryWallet'
+    try:
+        if wallet_exists(wallet_name):
+            print(f"Wallet '{wallet_name}' already exist. please remove it or use a different name.")
+            return None 
+
+        # create a new wallet
+        new_wallet = Wallet.create(wallet_name, network='bitcoin')
+        return new_wallet 
+    except WalletError as e:
+        print(f"Error: {e}")
+        return None 

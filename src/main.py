@@ -7,7 +7,10 @@ def main():
     if chain not in SUPPORTED_CHAINS:
         print("Unsupported chain.")
         return 
-    wallet = generate_wallet(chain)
+    wallet = generate_wallet(chain) 
+    if wallet is None:
+        print("Wallet generation failed or wallet already exists.")
+        return 
     print(f"Generated {chain} wallet:")
     print(f"Address: {wallet.address}")
     print(f"Private Key: {wallet.private_key}")
